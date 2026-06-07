@@ -8,34 +8,46 @@ class FavoritesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final favoritesProvider = Provider.of<FavoritesProvider>(context);
+    final favoriteCities = favoritesProvider.cities.where((city) => city.isFavorite).toList();
+    final favoriteHobbies = favoritesProvider.hobbies.where((hobby) => hobby.isFavorite).toList();
+    final favoriteBooks = favoritesProvider.books.where((book) => book.isFavorite).toList();
     return Scaffold(
       appBar: AppBar(
         title: Text("Favorites"),
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+      body: Padding(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
               Text("Favorite Cities",
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold
               )),
               SizedBox(height: 8,),
-              ...favoritesProvider.cities
-              .where((city) => city.isFavorite)
-              .map((city) => Text(city.cityName))
-            ],
+                Expanded(
+                    child: ListView.builder(
+                      itemCount: favoriteCities.length,
+                      itemBuilder: (context, index) {
+                        final city = favoriteCities[index];
+                        return Card(
+                          child: ListTile(
+                            title: Text(city.cityName),
+                            trailing: IconButton(
+                              icon: Icon(Icons.delete, color: Colors.red,),
+                              onPressed: () {
+                                favoritesProvider.toggleCityFavorite(city.id);
+                              },
+                            ),
+                          ),
+                        );
+                      },
           ),
         ),
         Divider(thickness: 4, color: Colors.green, height: 12),
-        Expanded(
+        Padding(
+          padding: EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -45,14 +57,31 @@ class FavoritesScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold
               )),
               SizedBox(height: 8,),
-              ...favoritesProvider.hobbies
-              .where((hobby) => hobby.isFavorite)
-              .map((hobby) => Text(hobby.hobbyName))
+              Expanded(
+                    child: ListView.builder(
+                      itemCount: favoriteHobbies.length,
+                      itemBuilder: (context, index) {
+                        final hobby = favoriteHobbies[index];
+                        return Card(
+                          child: ListTile(
+                            title: Text(hobby.hobbyName),
+                            trailing: IconButton(
+                              icon: Icon(Icons.delete, color: Colors.red,),
+                              onPressed: () {
+                                favoritesProvider.toggleHobbyFavorite(hobby.id);
+                              },
+                            ),
+                          ),
+                        );
+                      },
+          ),
+        ),
             ],
           ),
         ),
         Divider(thickness: 4, color: Colors.green, height: 12),
-        Expanded(
+        Padding(
+          padding: EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -62,15 +91,28 @@ class FavoritesScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold
               )),
               SizedBox(height: 8,),
-              ...favoritesProvider.books
-              .where((book) => book.isFavorite)
-              .map((book) => Text(book.bookTitle))
+              Expanded(
+                    child: ListView.builder(
+                      itemCount: favoriteBooks.length,
+                      itemBuilder: (context, index) {
+                        final book = favoriteBooks[index];
+                        return Card(
+                          child: ListTile(
+                            title: Text(book.bookTitle),
+                            trailing: IconButton(
+                              icon: Icon(Icons.delete, color: Colors.red,),
+                              onPressed: () {
+                                favoritesProvider.toggleBookFavorite(book.id);
+                              },
+                            ),
+                          ),
+                        );
+                      },
+          ),
+        ),
             ],
           ),
         ),
-      ],
-      ),
-          ),
     SizedBox(height: 32,),
 
     ElevatedButton.icon(
@@ -111,7 +153,7 @@ class FavoritesScreen extends StatelessWidget {
     ),
     SizedBox(height: 16,),
     ],
-    ),
+    ),),
     );
   }
 }
